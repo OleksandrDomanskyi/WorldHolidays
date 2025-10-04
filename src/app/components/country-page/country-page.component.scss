@@ -1,0 +1,18 @@
+.country-page {
+  padding: 50px;
+
+  &__button {
+    margin-bottom: 50px;
+    padding: 30px;
+    max-width: 300px;
+    max-height: 150px;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  &__title {
+    margin-bottom: 50px;
+  }
+}

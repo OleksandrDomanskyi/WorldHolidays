@@ -1,0 +1,20 @@
+<table mat-table [dataSource]="holidays" class="mat-elevation-z8 table">
+
+  <ng-container matColumnDef="date">
+    <th mat-header-cell *matHeaderCellDef>Date</th>
+    <td mat-cell *matCellDef="let h">{{ h.date | date }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Holiday</th>
+    <td mat-cell *matCellDef="let h">{{ h.name }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="types">
+    <th mat-header-cell *matHeaderCellDef>Types</th>
+    <td mat-cell *matCellDef="let h">{{ h.types.join(', ') }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

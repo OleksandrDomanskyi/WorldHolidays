@@ -1,0 +1,5 @@
+<mat-chip-listbox class="chips" selectable="true">
+  <mat-chip-option *ngFor="let year of years" [selected]="year === selectedYear" (click)="selectYear(year)">
+    {{ year }}
+  </mat-chip-option>
+</mat-chip-listbox>

@@ -1,0 +1,12 @@
+<section class="country-page">
+  <button class="country-page__button" mat-button color="primary" (click)="goHome()">← Back to Home</button>
+
+  <h1 class="country-page__title">Holidays in {{ countryName }} — {{ selectedYear }}</h1>
+
+  <app-holidays-list [holidays]="holidays"></app-holidays-list>
+
+  <app-year-switcher 
+    [selectedYear]="selectedYear"
+    (yearChange)="loadHolidays($event)"
+  ></app-year-switcher>
+</section>

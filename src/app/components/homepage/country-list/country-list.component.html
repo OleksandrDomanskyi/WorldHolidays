@@ -1,0 +1,25 @@
+<div class="cards">
+  <mat-card *ngFor="let item of randomCountries" class="country-card">
+    <mat-card-header>
+      <mat-card-title>{{ item.country.name }}</mat-card-title>
+      <!-- <mat-card-subtitle>Code: {{ item.country.countryCode }}</mat-card-subtitle> -->
+    </mat-card-header>
+
+    <mat-card-content>
+      <ng-container *ngIf="item.nextHoliday; else noHoliday">
+        <p>
+          <strong>Next Holiday:</strong> {{ item.nextHoliday.name }} <br />
+          <strong>Date:</strong> {{ item.nextHoliday.date | date }}
+        </p>
+      </ng-container>
+
+      <ng-template #noHoliday>
+        <p>No upcoming holidays</p>
+      </ng-template>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <a mat-button [routerLink]="['/country', item.country.countryCode]">View holidays</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

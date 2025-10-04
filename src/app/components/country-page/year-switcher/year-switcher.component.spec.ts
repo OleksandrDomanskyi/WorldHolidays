@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { YearSwitcherComponent } from './year-switcher.component';
+
+describe('YearSwitcherComponent', () => {
+  let component: YearSwitcherComponent;
+  let fixture: ComponentFixture<YearSwitcherComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [YearSwitcherComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(YearSwitcherComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
