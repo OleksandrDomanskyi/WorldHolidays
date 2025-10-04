@@ -16,3 +16,10 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 ## Run Tests
 
 - `npm run test`
+
+## Architecture
+
+- Standalone components
+- `CountryService`, `HolidaysService` — Each microservice has its own API endpoints.
+- Pages: HomePage, CountryPage, ErrorPage
+- Components: HomePage, CountryPage, CountrySearch, CountryList, HolidaysList, YearSwitcher

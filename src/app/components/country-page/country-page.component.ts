@@ -24,34 +24,46 @@ export class CountryPageComponent implements OnInit {
   private readonly apiCountry = inject(CountryService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  countryCode!: string;
-  countryName!: string;
-  selectedYear = new Date().getFullYear();
-  holidays: PublicHoliday[] = [];
+  public countryCode!: string;
+  public countryName!: string;
+  public selectedYear: number = new Date().getFullYear();
+  public holidays: PublicHoliday[] = [];
 
-  ngOnInit() {
-    this.countryCode = this.route.snapshot.paramMap.get('code')!;
+  public ngOnInit(): void {
+    this.countryCode = this.route.snapshot.paramMap.get('code') ?? '';
     this.loadCountryName();
     this.loadHolidays(this.selectedYear);
   }
 
-  private loadCountryName() {
-    this.apiCountry.getAvailableCountries().subscribe((countries: Country[]) => {
-      const country = countries.find(c => c.countryCode === this.countryCode);
-      this.countryName = country?.name ?? this.countryCode;
-      this.cdr.markForCheck();
+  private loadCountryName(): void {
+    this.apiCountry.getAvailableCountries().subscribe({
+      next: (countries: Country[]) => {
+        const country = countries.find(c => c.countryCode === this.countryCode);
+        this.countryName = country?.name ?? this.countryCode;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.countryName = this.countryCode;
+        this.cdr.markForCheck();
+      }
     });
   }
 
-  loadHolidays(year: number) {
+  public loadHolidays(year: number): void {
     this.selectedYear = year;
-    this.apiHoliday.getPublicHolidays(year, this.countryCode).subscribe((data) => {
-      this.holidays = [...data];
-      this.cdr.markForCheck();
+    this.apiHoliday.getPublicHolidays(year, this.countryCode).subscribe({
+      next: (data: PublicHoliday[]) => {
+        this.holidays = [...data];
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.holidays = [];
+        this.cdr.markForCheck();
+      }
     });
   }
 
-  goHome() {
+  public goHome(): void {
     this.router.navigate(['/']);
   }
 }

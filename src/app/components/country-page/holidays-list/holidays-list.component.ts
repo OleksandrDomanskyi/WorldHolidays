@@ -13,7 +13,7 @@ import type { PublicHoliday } from '../../../models/holiday.model';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HolidaysListComponent {
-  @Input() holidays: PublicHoliday[] = [];
+  @Input({ required: true }) public holidays: PublicHoliday[] = [];
 
-  displayedColumns: string[] = ['date', 'name', 'types'];
+  public readonly displayedColumns: readonly string[] = ['date', 'name', 'types'];
 }

@@ -21,25 +21,30 @@ import type { Country } from '../../../models/coutry.model';
 })
 export class CountrySearchComponent implements OnInit {
   private readonly api = inject(CountryService);
+  public readonly searchControl = new FormControl<string>('', { nonNullable: true });
+  private countries: Country[] = []
+  public filteredCountries$!: Observable<Country[]>;
   
-  searchControl = new FormControl('');
-  countries: Country[] = [];
-  filteredCountries$!: Observable<Country[]>;
-  
-  ngOnInit() {
-    this.api.getAvailableCountries().subscribe((data) => {
-      this.countries = data;
-      this.filteredCountries$ = this.searchControl.valueChanges.pipe(
-        startWith(''),
-        map((value) => this.filterCountries(value || '')),
-      );
+  public ngOnInit(): void {
+    this.api.getAvailableCountries().subscribe({
+      next: (data: Country[]) => {
+        this.countries = data;
+        this.filteredCountries$ = this.searchControl.valueChanges.pipe(
+          startWith(''),
+          map((value: string | null) => this.filterCountries(value ?? ''))
+        );
+      },
+      error: () => {
+        this.countries = [];
+        this.filteredCountries$ = new Observable<Country[]>(); // пустой observable
+      }
     });
   }
 
   private filterCountries(value: string): Country[] {
     const normalized = value.toLowerCase();
-    return this.countries.filter((c) =>
-      c.name.toLowerCase().includes(normalized),
+    return this.countries.filter((c: Country) =>
+      c.name.toLowerCase().includes(normalized)
     );
   }
 }

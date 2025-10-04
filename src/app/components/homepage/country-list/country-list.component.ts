@@ -2,11 +2,13 @@ import { Component, ChangeDetectionStrategy, OnInit, inject, ChangeDetectorRef }
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { RouterModule } from '@angular/router';
+import { forkJoin } from 'rxjs';
 
 import { CountryService } from '../../../services/country-service.service';
 import { HolidaysService } from '../../../services/holidays-service.service';
 import type { Country } from '../../../models/coutry.model';
 import type { PublicHoliday } from '../../../models/holiday.model';
+import type { CountryWithHoliday } from '../../../models/country-with-holiday.model';
 
 @Component({
   selector: 'app-country-list',
@@ -17,33 +19,43 @@ import type { PublicHoliday } from '../../../models/holiday.model';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CountryListComponent implements OnInit {
+  public randomCountries: CountryWithHoliday[] = [];
+
   private readonly apiCountry = inject(CountryService);
   private readonly apiHoliday = inject(HolidaysService);
   private readonly cdr = inject(ChangeDetectorRef);
 
-  randomCountries: {
-    country: Country;
-    nextHoliday?: PublicHoliday;
-  }[] = [];
+  public ngOnInit(): void {
+    this.apiCountry.getAvailableCountries().subscribe({
+      next: (countries: Country[]) => {
+        const selectedCountries = this.pickRandom(countries, 3);
 
-  ngOnInit() {
-    this.apiCountry.getAvailableCountries().subscribe((countries) => {
-      const random = this.pickRandom(countries, 3);
+        const requests = selectedCountries.map(country =>
+          this.apiHoliday.getNextPublicHolidays(country.countryCode)
+        );
 
-      random.forEach((country) => {
-        this.apiHoliday.getNextPublicHolidays(country.countryCode).subscribe((holidays) => {
-          this.randomCountries.push({
-            country,
-            nextHoliday: holidays[0],
-          });
-
-          this.cdr.markForCheck();
+        forkJoin(requests).subscribe({
+          next: (holidaysList: PublicHoliday[][]) => {
+            this.randomCountries = selectedCountries.map((country, index) => ({
+              country,
+              nextHoliday: holidaysList[index][0]
+            }));
+            this.cdr.markForCheck();
+          },
+          error: () => {
+            this.randomCountries = selectedCountries.map(country => ({ country }));
+            this.cdr.markForCheck();
+          }
         });
-      });
+      },
+      error: () => {
+        this.randomCountries = [];
+        this.cdr.markForCheck();
+      }
     });
   }
 
-  private pickRandom(list: Country[], count: number): Country[] {
-    return [...list].sort(() => 0.5 - Math.random()).slice(0, count);
+  private pickRandom(list: readonly Country[], count: number): Country[] {
+    return [...list].sort(() => Math.random() - 0.5).slice(0, count);
   }
 }

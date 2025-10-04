@@ -11,12 +11,14 @@ import { MatChipsModule } from '@angular/material/chips';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class YearSwitcherComponent {
-  @Input() selectedYear!: number;
-  @Output() yearChange = new EventEmitter<number>();
+  @Input({ required: true }) public selectedYear!: number;
+  @Output() public readonly yearChange: EventEmitter<number> = new EventEmitter<number>();
 
-  years = Array.from({ length: 11 }, (_, i) => 2020 + i);
+  public readonly years: readonly number[] = Array.from({ length: 11 }, (_, i) => 2020 + i);
 
-  selectYear(year: number) {
-    this.yearChange.emit(year);
+  public selectYear(year: number): void {
+    if (year !== this.selectedYear) {
+      this.yearChange.emit(year);
+    }
   }
 }

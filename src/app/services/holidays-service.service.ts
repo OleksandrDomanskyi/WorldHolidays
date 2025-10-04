@@ -9,17 +9,17 @@ import { PublicHoliday } from '../models/holiday.model';
   providedIn: 'root'
 })
 export class HolidaysService{
-  private readonly URL: string = `${environment.apiBaseUrl}`;
+  private readonly URL: string = environment.apiBaseUrl;
 
   private readonly http = inject(HttpClient);
 
-  getPublicHolidays(year: number, countryCode: string): Observable<PublicHoliday[]> {
+  public getPublicHolidays(year: number, countryCode: string): Observable<PublicHoliday[]> {
     return this.http.get<PublicHoliday[]>(
       `${this.URL}${ENDPOINTS.holidays}/${year}/${countryCode}`,
     );
   }
 
-  getNextPublicHolidays(countryCode: string): Observable<PublicHoliday[]> {
+  public getNextPublicHolidays(countryCode: string): Observable<PublicHoliday[]> {
     return this.http.get<PublicHoliday[]>(
       `${this.URL}${ENDPOINTS.nextHolidays}/${countryCode}`,
     );

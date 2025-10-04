@@ -9,11 +9,11 @@ import { Country } from '../models/coutry.model';
   providedIn: 'root'
 })
 export class CountryService {
-  private readonly URL: string = `${environment.apiBaseUrl}`;
+  private readonly URL: string = environment.apiBaseUrl;
 
   private readonly http = inject(HttpClient);
 
-  getAvailableCountries(): Observable<Country[]> {
+  public getAvailableCountries(): Observable<Country[]> {
     return this.http.get<Country[]>(`${this.URL}${ENDPOINTS.countries}`);
   }
 }
